@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create and download a formal PAFCPIC itinerary of travel.">
+  <title>Trip Planner | Itinerary of Travel</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">DOCUMENT GENERATOR</p>
+      <h1>Trip Planner</h1>
+      <p class="subtitle">Create a formal Itinerary of Travel and export it as an A4 PDF.</p>
+    </div>
+    <div class="header-tag">PAFCPIC FORMAT</div>
+  </header>
+
+  <main class="layout">
+    <form id="itineraryForm" autocomplete="off">
+      <section class="panel">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2>Traveler information</h2></div>
+          <p>Complete the traveler's details.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>Document date</span><input id="documentDate" type="date" required></label>
+          <label class="field"><span>Name</span><input id="travelerName" type="text" placeholder="Full name" required></label>
+          <label class="field"><span>Position</span><input id="position" type="text" placeholder="Position / designation" required></label>
+          <label class="field"><span>Official Station</span><input id="officialStation" type="text" placeholder="Office / station" required></label>
+          <label class="field field-wide"><span>Purpose of Travel</span><input id="purpose" type="text" placeholder="Purpose of official travel" required></label>
+          <label class="field"><span>Starting location</span><input id="startingLocation" type="text" placeholder="e.g. Main Office" required></label>
+          <label class="field"><span>Prepared by</span><input id="preparedBy" type="text" placeholder="Name of preparer" required></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><span class="step">02</span><h2>Travel movements</h2></div>
+          <p>Each row represents one travel movement.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="entry-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Places to visit / route</th><th>Departure</th><th>Arrival</th><th>Means of transportation</th>
+              </tr>
+            </thead>
+            <tbody id="travelRows"></tbody>
+          </table>
+        </div>
+        <button class="button button-secondary add-button" type="button" id="addRow">＋ Add travel row</button>
+        <p class="helper">Example route: Main Office to PSO Cebu. Add another row for the return journey or another movement.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><span class="step">03</span><h2>Allowable expenses</h2></div>
+          <p>Enter the allowance amounts for each travel movement.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="expense-entry-table">
+            <thead><tr><th>Date / route</th><th>Transportation (₱)</th><th>Per diem (₱)</th><th>Food allowance (₱)</th><th>Hotel accommodation (₱)</th><th>Total (₱)</th></tr></thead>
+            <tbody id="expenseRows"></tbody>
+            <tfoot><tr><th colspan="5">GRAND TOTAL</th><th id="grandTotal">₱0.00</th></tr></tfoot>
+          </table>
+        </div>
+        <p class="helper">Expense fields are linked to the travel rows above. Amounts are calculated automatically.</p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><span class="step">04</span><h2>Signature details</h2></div>
+          <p>Names will be printed above the handwritten signature lines.</p>
+        </div>
+        <div class="form-grid">
+          <label class="field"><span>Name above traveler's signature</span><input id="signatureName" type="text" placeholder="Traveler's printed name" required></label>
+        </div>
+        <div class="approval-preview">
+          <div><span class="small-label">APPROVED BY (FIXED)</span><strong>BGen Fernando S Zabat (Ret)</strong><span>President</span></div>
+          <span class="fixed-note">Fixed approver information</span>
+        </div>
+      </section>
+
+      <section class="action-bar">
+        <div><strong>Ready to generate?</strong><span>Creates a formal A4 PDF. Your entries are not saved.</span></div>
+        <button class="button button-primary" id="generatePdf" type="button">Generate and download PDF <span aria-hidden="true">↗</span></button>
+      </section>
+      <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <aside class="side-note">
+      <div class="side-icon">PDF</div>
+      <h2>Formal travel document</h2>
+      <p>The PDF follows the supplied PAFCPIC itinerary example, with a fixed organization header, bordered travel and expense table, certification, and handwritten signature spaces.</p>
+      <ul>
+        <li>A4 portrait layout</li>
+        <li>Automatic expense totals</li>
+        <li>Multiple travel movements</li>
+        <li>Multi-page support when needed</li>
+        <li>No account or database</li>
+      </ul>
+      <div class="privacy-note"><strong>Privacy note</strong><br>Information is used in your current browser session to generate the PDF. This website does not save itinerary data to a database or browser storage.</div>
+    </aside>
+  </main>
+
+  <template id="travelRowTemplate">
+    <tr class="travel-row">
+      <td><input class="row-date" type="date" aria-label="Travel date" required></td>
+      <td><input class="row-route" type="text" placeholder="Origin to destination" aria-label="Places to visit or route" required></td>
+      <td><input class="row-departure" type="time" aria-label="Departure time"></td>
+      <td><input class="row-arrival" type="time" aria-label="Arrival time"></td>
+      <td>
+        <div class="transport-cell">
+          <input class="row-transport" type="text" placeholder="e.g. Airplane" aria-label="Means of transportation">
+          <button class="remove-row" type="button" aria-label="Remove travel row" title="Remove row">×</button>
+        </div>
+      </td>
+    </tr>
+  </template>
+</body>
+</html>
