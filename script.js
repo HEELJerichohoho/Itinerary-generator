@@ -235,7 +235,7 @@
 
     const approvedY = signatureTop + 34;
     doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
-    doc.text("APPROVED:",rightX,approvedY);
+    doc.text("APPROVED BY:",rightX,approvedY);
     doc.setLineWidth(0.25);
 doc.line(rightX, approvedY+15, rightX+56, approvedY+15);
 
