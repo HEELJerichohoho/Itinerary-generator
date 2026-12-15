@@ -185,7 +185,7 @@
           {content:"DATE",rowSpan:2,styles:{valign:"middle"}},
           {content:"PLACES TO VISIT",rowSpan:2,styles:{valign:"middle"}},
           {content:"TIME",colSpan:2},
-          {content:"MEANS OF\\nTRANSPORTATION",rowSpan:2,styles:{valign:"middle"}},
+          {content:"MEANS OF TRANSPORTATION",rowSpan:2,styles:{valign:"middle"}},
           {content:"ALLOWABLE EXPENSES",colSpan:5}
         ],
         ["DEPARTURE","ARRIVAL","TRANSPORTATION","PER DIEM","FOOD ALLOWANCE","HOTEL ACCOM.","TOTAL AMOUNT"]
@@ -236,18 +236,18 @@
     const approvedY = signatureTop + 34;
     doc.setFont("helvetica","bold"); doc.setFontSize(8.5);
     doc.text("APPROVED:",rightX,approvedY);
-    doc.setLineWidth(0.25); doc.line(rightX,approvedY+15,rightX+56,approvedY+15);
-    doc.setFontSize(8); doc.text("BGen Fernando S Zabat (Ret)",rightX+28,approvedY+19,{align:"center"});
-    doc.setFont("helvetica","italic"); doc.setFontSize(7);
-    doc.text("President",rightX+28,approvedY+23,{align:"center"});
+    doc.setLineWidth(0.25);
+doc.line(rightX, approvedY+15, rightX+56, approvedY+15);
 
-    const travelerY = Math.max(endY+40, approvedY+31);
-    if (travelerY > pageHeight-18) {
-      doc.addPage();
-      drawTravelerSignature(doc, margin, 35, getValue("signatureName"));
-    } else {
-      drawTravelerSignature(doc, margin, travelerY, getValue("signatureName"));
-    }
+doc.setFontSize(8);
+doc.text("BGen Fernando S Zabat (Ret)",rightX+28,approvedY+19,{align:"center"});
+
+doc.setFont("helvetica","italic");
+doc.setFontSize(7);
+doc.text("President",rightX+28,approvedY+23,{align:"center"});
+
+   const travelerY = approvedY + 10;
+drawTravelerSignature(doc, margin, travelerY, getValue("signatureName"));
 
     const safeName = (getValue("travelerName") || "itinerary").replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase();
     doc.save(`itinerary-of-travel-${safeName || "document"}.pdf`);
